@@ -35,6 +35,8 @@ function makeDraggable(popup, header) {
   });
 }
 
+
+
 // Preloader Hider
 window.addEventListener("DOMContentLoaded", function () {
   const preLoader = document.getElementById("pre-loader");
@@ -516,6 +518,19 @@ function createAppWindow(id, title, url) {
 
   // 11. Make draggable
   makeDraggable(popup, header);
+  // 12. Randomize position
+  const winWidth = 600;
+  const winHeight = 400;
+
+  const maxX = window.innerWidth - winWidth;
+  const maxY = window.innerHeight - winHeight;
+
+  const randX = Math.floor(Math.random() * maxX);
+  const randY = Math.floor(Math.random() * maxY);
+
+  popup.style.left = `${randX}px`;
+  popup.style.top = `${randY}px`;
+  bringToFront(popup);
 }
 
 
