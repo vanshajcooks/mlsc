@@ -9,12 +9,10 @@ const rateLimit = require("express-rate-limit");
 const session = require("express-session");
 const bcrypt = require("bcrypt");
 const { error } = require("console");
-const Admin = require("./server/src/models/Admin"); 
+const Admin = require("./server/src/models/Admin");
 const { Parser } = require("json2csv");
 require("dotenv").config();
 const { sendConfirmationEmail } = require("./server/src/utils/mailer");
-
-
 
 app.use(
   session({
@@ -39,17 +37,10 @@ function isAdmin(req, res, next) {
   return res.redirect("/admin/login");
 }
 
-
-
-
-
-
 mongoose
-  .connect("mongodb://127.0.0.1:27017/mlscRegistrationDB", {
-  })
+  .connect("mongodb://127.0.0.1:27017/mlscRegistrationDB", {})
   .then(() => console.log("Connected to MongoDB"))
   .catch((err) => console.error("MongoDB connection error:", err));
-
 
 const registerLimiter = rateLimit({
   windowMs: 5 * 60 * 1000, // 5 minutes
@@ -63,7 +54,6 @@ const registerLimiter = rateLimit({
     });
   },
 });
-
 
 // Set view engine and views directory
 app.set("view engine", "ejs");
@@ -96,6 +86,19 @@ app.get("/fragments/about", (req, res) => {
 app.get("/fragments/thankyou", (req, res) => {
   res.render("fragments/thankyou");
 });
+
+app.get("/fragments/team", (req, res) => {
+  res.render("fragments/about"); // Reuse about for now, or create a separate team template
+});
+
+app.get("/fragments/lore", (req, res) => {
+  res.render("fragments/about"); 
+});
+
+app.get("/timeline", (req, res) => {
+  res.render("timeline");
+});
+
 
 app.get("/admin/dashboard", requireAdminAuth, async (req, res) => {
   try {
@@ -176,18 +179,14 @@ app.post("/admin/delete/:id", isAdmin, async (req, res) => {
   }
 });
 
-
 app.get("/admin", (req, res) => {
-  res.render("admin/login", {error: null});
+  res.render("admin/login", { error: null });
 });
 app.get("/admin/login", (req, res) => {
   const error = req.session.loginError || null;
   delete req.session.loginError;
   res.render("admin/login", { error });
 });
-
-
-
 
 app.post("/admin/login", async (req, res) => {
   const { email, password } = req.body;
@@ -231,12 +230,6 @@ app.get("/admin/logout", (req, res) => {
     res.redirect("/admin/login");
   });
 });
-
-
-
-
-
-
 
 app.post("/register", upload.none(), async (req, res) => {
   const {
@@ -309,15 +302,10 @@ app.post("/register", upload.none(), async (req, res) => {
   } catch (err) {
     console.error("Error saving to DB:", err);
     res.status(500).render("fragments/error", {
-      message:
-        "An error occurred. Try again later.",
+      message: "An error occurred. Try again later.",
     });
   }
 });
-
-
-
-
 
 // Start server
 const PORT = process.env.PORT || 3000;

@@ -261,7 +261,9 @@ const iconMap = [
   },
   {
     selector: 'img[alt="Timeline"]',
-    url: "fragments/timeline",
+    action: () => {
+      window.location.href = "/timeline";
+    },
     title: "Sacred Timeline",
     id: "win-timeline",
   },
@@ -273,11 +275,16 @@ const iconMap = [
   },
 ];
 
-iconMap.forEach(({ selector, url, title, id }) => {
+iconMap.forEach(({ selector, url, title, id, action }) => {
   const el = document.querySelector(selector);
   if (el) {
     el.parentElement.addEventListener("click", () => {
-      createAppWindow(id, title, url);
+      // If there's an action function, execute it instead of creating a popup
+      if (action && typeof action === "function") {
+        action();
+      } else if (url) {
+        createAppWindow(id, title, url);
+      }
     });
   }
 });
@@ -403,7 +410,6 @@ function createAppWindow(id, title, url) {
         "<div class='text-red-400'>Failed to load content.</div>";
     });
 
-
   // 5. Assemble popup
   popup.appendChild(header);
   popup.appendChild(content);
@@ -517,8 +523,6 @@ function createAppWindow(id, title, url) {
   // 11. Make draggable
   makeDraggable(popup, header);
 }
-
-
 
 function attachRegisterFormHandler(content) {
   const form = content.querySelector("#register-form");

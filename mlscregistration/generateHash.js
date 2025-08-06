@@ -1,6 +1,6 @@
 const bcrypt = require("bcrypt");
 
-const plainPassword = "vsaries01$"; // change this to your real admin pass
+const plainPassword = "vsaries01$"; 
 const saltRounds = 10;
 
 bcrypt.hash(plainPassword, saltRounds, function (err, hash) {
