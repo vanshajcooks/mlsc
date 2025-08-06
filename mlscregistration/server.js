@@ -88,17 +88,20 @@ app.get("/fragments/thankyou", (req, res) => {
 });
 
 app.get("/fragments/team", (req, res) => {
-  res.render("fragments/about"); // Reuse about for now, or create a separate team template
+  res.render("fragments/team");
 });
 
 app.get("/fragments/lore", (req, res) => {
-  res.render("fragments/about"); 
+  res.render("fragments/comingsoon");
+});
+
+app.get("/fragments/comingsoon", (req, res) => {
+  res.render("fragments/comingsoon");
 });
 
 app.get("/timeline", (req, res) => {
   res.render("timeline");
 });
-
 
 app.get("/admin/dashboard", requireAdminAuth, async (req, res) => {
   try {

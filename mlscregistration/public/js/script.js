@@ -35,8 +35,6 @@ function makeDraggable(popup, header) {
   });
 }
 
-
-
 // Preloader Hider
 window.addEventListener("DOMContentLoaded", function () {
   const preLoader = document.getElementById("pre-loader");

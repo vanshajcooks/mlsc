@@ -1,151 +1,274 @@
-<div class="about-popup" style="max-height: 100vh; overflow-y: auto;">
-    <div class="container">
-        <header class="header">
-            <h1 class="main-title">Meet the Team</h1>
-            <p class="subtitle">Microsoft Learn Student Chapter (Derabassi)</p>
-        </header>
+<!-- About MLSC Fragment - Popup Friendly -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+  rel="stylesheet"
+/>
 
-        <section class="section">
-            <h2 class="section-title">Head Team</h2>
-            <div class="heads-grid">
-                <div class="card head-card">
-                    <div class="card-content">
-                        <div class="avatar">VS</div>
-                        <h3 class="name">Vanshaj Sharma</h3>
-                        <p class="role">General Secretary</p>
-                        <p class="description">Leads the chapter with a strategic vision.</p>
-                    </div>
-                </div>
-                <div class="card head-card">
-                    <div class="card-content">
-                        <div class="avatar">UK</div>
-                        <h3 class="name">Utkarsh Choudhary</h3>
-                        <p class="role">Joint General Secretary</p>
-                        <p class="description">Supports leadership and coordination efforts.</p>
-                    </div>
-                </div>
-                <div class="card head-card">
-                    <div class="card-content">
-                        <div class="avatar">SM</div>
-                        <h3 class="name">Sawaransh Mittal</h3>
-                        <p class="role">Tech Head</p>
-                        <p class="description">Heads all technical projects and initiatives.</p>
-                    </div>
-                </div>
-                <div class="card head-card">
-                    <div class="card-content">
-                        <div class="avatar">SV</div>
-                        <h3 class="name">Shreshth Verma</h3>
-                        <p class="role">Management Head</p>
-                        <p class="description">Manages operations and logistics smoothly.</p>
-                    </div>
-                </div>
-                <div class="card head-card">
-                    <div class="card-content">
-                        <div class="avatar">NA</div>
-                        <h3 class="name">Namrata Aneja</h3>
-                        <p class="role">Design Head</p>
-                        <p class="description">Leads the visual identity and UI designs.</p>
-                    </div>
-                </div>
-                <div class="card head-card">
-                    <div class="card-content">
-                        <div class="avatar">SM</div>
-                        <h3 class="name">Sania Mahajan</h3>
-                        <p class="role">Joint Tech Head</p>
-                        <p class="description">Assists in tech development and mentorship.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<style>
+  .about-container {
+    background: linear-gradient(180deg, #000000 0%, #050505 100%);
+    font-family: "Press Start 2P", monospace;
+    color: #00ffcc;
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    box-sizing: border-box;
+    padding: 1.5rem;
+  }
 
-        <section class="section">
-            <h2 class="section-title">Departments</h2>
+  .about-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 255, 204, 0.05),
+      rgba(0, 255, 204, 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    z-index: 1;
+  }
 
-            <div class="department">
-                <h3 class="department-title">Tech Team</h3>
-                <div class="department-grid">
-                    <div class="card member-card">
-                        <div class="card-content">
-                            <div class="avatar">N</div>
-                            <h4 class="name">Nidhish</h4>
-                            <p class="role">Tech Member</p>
-                        </div>
-                    </div>
-                    <div class="card member-card">
-                        <div class="card-content">
-                            <div class="avatar">AH</div>
-                            <h4 class="name">Ana Hasan</h4>
-                            <p class="role">Tech Member</p>
-                        </div>
-                    </div>
-                    <div class="card member-card">
-                        <div class="card-content">
-                            <div class="avatar">M</div>
-                            <h4 class="name">Mukul</h4>
-                            <p class="role">Tech Member</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  .glitch-text {
+    animation: glitch 1.8s infinite;
+    text-shadow: 0 0 4px #00ffcc;
+    position: relative;
+    z-index: 2;
+  }
 
-            <div class="department">
-                <h3 class="department-title">Design Team</h3>
-                <div class="department-grid">
-                    <div class="card member-card">
-                        <div class="card-content">
-                            <div class="avatar">AT</div>
-                            <h4 class="name">Akanksha Thakur</h4>
-                            <p class="role">Design Member</p>
-                        </div>
-                    </div>
-                    <div class="card member-card">
-                        <div class="card-content">
-                            <div class="avatar">PS</div>
-                            <h4 class="name">Parmeet Singh</h4>
-                            <p class="role">Design Member</p>
-                        </div>
-                    </div>
-                    <div class="card member-card">
-                        <div class="card-content">
-                            <div class="avatar">DN</div>
-                            <h4 class="name">Diya Narang</h4>
-                            <p class="role">Design Member</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  @keyframes glitch {
+    0%,
+    100% {
+      text-shadow: 2px 0 red, -2px 0 cyan;
+    }
+    25% {
+      text-shadow: -2px 0 blue, 2px 0 lime;
+    }
+    50% {
+      text-shadow: 1px 0 green, -1px 0 yellow;
+    }
+    75% {
+      text-shadow: 3px 0 red, -3px 0 cyan;
+    }
+  }
 
-            <div class="department">
-                <h3 class="department-title">Management Team</h3>
-                <div class="department-grid">
-                    <div class="card member-card">
-                        <div class="card-content">
-                            <div class="avatar">RD</div>
-                            <h4 class="name">Rahul Dadwal</h4>
-                            <p class="role">Management Member</p>
-                        </div>
-                    </div>
-                    <div class="card member-card">
-                        <div class="card-content">
-                            <div class="avatar">AG</div>
-                            <h4 class="name">Aarushi Gahlawat</h4>
-                            <p class="role">Management Member</p>
-                        </div>
-                    </div>
-                    <div class="card member-card">
-                        <div class="card-content">
-                            <div class="avatar">AJ</div>
-                            <h4 class="name">Argh Jain</h4>
-                            <p class="role">Management Member</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  .glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+    text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+  }
+
+  @keyframes pulseGlow {
+    0%,
+    100% {
+      text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+    }
+    50% {
+      text-shadow: 0 0 10px #00ffee, 0 0 15px #00ffee, 0 0 25px #00ffee;
+    }
+  }
+
+  .content-box {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .about-container h1 {
+    font-size: 1.4rem;
+    margin-bottom: 1.8rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .about-container h2 {
+    color: #00bcd4;
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .about-container p,
+  .about-container ul {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-container ul {
+    margin-left: 1.2rem;
+    padding-left: 0.8rem;
+  }
+
+  .about-container li {
+    margin-bottom: 0.5rem;
+    list-style-type: disc;
+  }
+
+  .about-container b {
+    color: #00ffee;
+  }
+
+  .about-container .text-white {
+    color: #ffffff;
+  }
+
+  .intro-text {
+    font-size: 0.85rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+  }
+
+  .mission-section,
+  .activities-section,
+  .join-section {
+    margin-bottom: 2rem;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #00ffcc, transparent);
+    margin: 1.5rem 0;
+    opacity: 0.5;
+  }
+
+  .activity-list li {
+    font-size: 0.75rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .highlight {
+    color: #00ffee;
+    text-shadow: 0 0 3px #00ffee;
+  }
+
+  /* Additional animations */
+  .fade-in {
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive adjustments for popup */
+  @media (max-width: 600px) {
+    .about-container {
+      padding: 1rem;
+    }
+
+    .about-container h1 {
+      font-size: 1.2rem;
+    }
+
+    .about-container h2 {
+      font-size: 0.9rem;
+    }
+
+    .about-container p,
+    .about-container ul {
+      font-size: 0.7rem;
+    }
+  }
+</style>
+
+<div class="about-container">
+  <div class="content-box fade-in">
+    <h1 class="glitch-text glow">> ABOUT MLSC DERABASSI</h1>
+
+    <p class="intro-text">
+      Welcome to the
+      <span class="highlight">Microsoft Learn Student Chapter</span> at Thapar
+      University, Derabassi Campus
+    </p>
+
+    <div class="section-divider"></div>
+
+    <p>
+      <span class="text-white">MLSC Derabassi</span> is the official Microsoft
+      Learn Student Chapter where technology meets innovation. We're a
+      student-led tech society passionate about building, innovating, and
+      exploring the frontiers of technology through collaborative learning and
+      hands-on projects.
+    </p>
+
+    <div class="mission-section">
+      <h2 class="glow">★ Our Mission</h2>
+      <p>
+        Empowering students to become future-ready creators and leaders by
+        providing opportunities to learn, build, and innovate with cutting-edge
+        technologies, while fostering a vibrant community of tech enthusiasts.
+      </p>
     </div>
 
-    <!-- Scoped CSS and JS -->
-    <link rel="stylesheet" href="/css/about-team.css" />
-    <script src="/js/about-team.js"></script>
+    <div class="activities-section">
+      <h2 class="glow">★ What We Do</h2>
+      <ul class="activity-list">
+        <li>Organize codefests, gamathons, and interactive hackathons</li>
+        <li>Conduct workshops on web development, AI/ML, cloud computing & AR/VR</li>
+        <li>Foster a community of peer-to-peer learning and mentorship</li>
+        <li>Build impactful real-world projects with collaborative teams</li>
+        <li>Host tech talks and industry networking sessions</li>
+        <li>Mobile app development bootcamps</li>
+      </ul>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <h2 class="glow">★ Our Signature Events</h2>
+    <ul>
+      <li>
+        <b>Gaming Night</b> – A power-packed gaming marathon featuring eSports
+        tournaments and casual gaming fun
+      </li>
+      <li>
+        <b>Canard</b> – A three-day saga combining Gamathon, Physical Clue Hunt,
+        and Mystery Room challenges
+      </li>
+      <li>
+        <b>Mystixia</b> – A mind-bending cryptic hunt that blends logic,
+        detective work, and coding challenges
+      </li>
+      <li>
+        <b>Tech Workshops</b> – Hands-on sessions covering latest technologies
+        and industry trends
+      </li>
+    </ul>
+
+    <div class="join-section">
+      <h2 class="glow">★ Why Join MLSC?</h2>
+      <p>
+        Whether you're a <span class="highlight">coder</span>,
+        <span class="highlight">designer</span>,
+        <span class="highlight">gamer</span>, or just
+        <span class="highlight">curious</span> about technology — MLSC Derabassi
+        offers you a launchpad to grow and shine. Discover your passion,
+        experiment with innovative ideas, and build lasting memories in a
+        community that celebrates creativity and technological advancement.
+      </p>
+
+      <div class="section-divider"></div>
+
+      <p class="intro-text">
+        <span class="highlight">Join us</span> and be part of the next
+        generation of tech innovators! 🚀
+      </p>
+    </div>
+  </div>
 </div>
